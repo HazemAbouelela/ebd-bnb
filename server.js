@@ -1,7 +1,7 @@
 import { connectDB } from "./db.js";
 import dns from "node:dns/promises";
 dns.setServers(["8.8.8.8", "1.1.1.1"]);
-
+import listingRoutes from "./routes/listingRoutes.js";
 import express from "express";
 import {
   getAllListings,
@@ -36,13 +36,7 @@ app.use(express.json());
 app.get("/", (req, res) => {
   res.send("Welcome to ebd bn'b");
 });
-
-app.get("/api/listings", handleGetAll);
-app.get("/api/listings/:id", handleGetOne);
-app.post("/api/listings", handleCreate);
-app.put("/api/listings/:id", handleUpdate);
-app.delete("/api/listings/:id", handleDelete);
-
+app.use("/api/listings", listingRoutes);
 // ========== START ==========
 connectDB().then(() => {
   app.listen(PORT, () => {
