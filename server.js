@@ -1,3 +1,4 @@
+import { connectDB } from "./db.js";
 import dns from "node:dns/promises";
 dns.setServers(["8.8.8.8", "1.1.1.1"]);
 
@@ -14,14 +15,6 @@ app.use((req, res, next) => {
 });
 
 app.use(express.json());
-
-// ========== DATABASE CONNECTION ==========
-async function connectDB() {
-  console.log("Connecting to MongoDB...");
-  const uri = process.env.MONGODB_URI;
-  await mongoose.connect(uri, { dbName: "ebd-bnb" });
-  console.log("Connected to MongoDB");
-}
 
 // ========== MODEL ==========
 const listingSchema = new mongoose.Schema({
