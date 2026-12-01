@@ -3,7 +3,13 @@ import dns from "node:dns/promises";
 dns.setServers(["8.8.8.8", "1.1.1.1"]);
 
 import express from "express";
-import mongoose from "mongoose";
+import {
+  getAllListings,
+  getListingById,
+  addListing,
+  updateListing,
+  removeListing,
+} from "./models/Listing.js";
 
 const app = express();
 const PORT = 3000;
@@ -16,37 +22,8 @@ app.use((req, res, next) => {
 
 app.use(express.json());
 
-// ========== MODEL ==========
-const listingSchema = new mongoose.Schema({
-  title: { type: String, required: true },
-  pricePerNight: { type: Number, required: true },
-});
-
-const Listing = mongoose.model("Listing", listingSchema);
-
-async function getAllListings() {
-  return Listing.find();
-}
-
-async function getListingById(id) {
-  if (!mongoose.isValidObjectId(id)) return null;
-  return Listing.findById(id);
-}
-
-async function addListing(data) {
-  return Listing.create(data);
-}
-
-async function updateListing(id, data) {
-  if (!mongoose.isValidObjectId(id)) return null;
-  return Listing.findByIdAndUpdate(id, data, { new: true });
-}
-
-async function removeListing(id) {
-  if (!mongoose.isValidObjectId(id)) return null;
-  return Listing.findByIdAndDelete(id);
-}
-
+// ========== MODEL ========== 
+// moved to models/listings.js
 // ========== CONTROLLERS ==========
 async function handleGetAll(req, res) {
   res.json(await getAllListings());
